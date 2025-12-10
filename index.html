@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy Study Guide - TTS Reader</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        h1, h2, h3 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+            white-space: pre-line; /* Allows line breaks within cells */
+        }
+        th {
+            background-color: #e9ecef;
+            color: #333;
+        }
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        select {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        /* PWA Aesthetic - Optional */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1e1e1e;
+                color: #ddd;
+            }
+            header {
+                background-color: #1e5e9b;
+            }
+            h1, h2, h3 {
+                color: #8ab4f8;
+                border-bottom-color: #1e5e9b;
+            }
+            table {
+                box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+                background-color: #2d2d2d;
+            }
+            th, td {
+                border-color: #444;
+            }
+            th {
+                background-color: #3a3a3a;
+                color: #f1f1f1;
+            }
+            .controls {
+                background-color: #2d2d2d;
+                box-shadow: 0 2px 4px rgba(255, 255, 255, 0.05);
+            }
+            select {
+                background-color: #444;
+                color: #f1f1f1;
+                border-color: #555;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>解剖学与生理学部件对照表 (Anatomy and Physiology Component Comparison)</h1>
+        <p>英文内容朗读工具 (English Content Text-to-Speech Reader)</p>
+    </header>
+
+    <div class="controls">
+        <label for="voice-select">选择朗读声音 (Select Voice):</label>
+        <select id="voice-select"></select>
+        <button id="read-button">朗读全部英文 (Read All English)</button>
+    </div>
+
+    <div id="content-to-read">
+        <h2>1. 典型神经元结构 (Structure of a Typical Neuron)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>部件 (Component)</th>
+                    <th>定义 (Definition)</th>
+                    <th>位置 (Location)</th>
+                    <th>功能 (Function)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Cell Body (Soma)<br>细胞体</td>
+                    <td>The central part of the neuron containing the nucleus.<br>神经元的中心部分，包含细胞核。</td>
+                    <td>Central part of the neuron, between dendrites and the axon.<br>位于树突和轴突之间，是神经元的核心。</td>
+                    <td>Carries out basic life functions and integrates incoming signals.<br>执行基本生命功能并整合传入信号。</td>
+                </tr>
+                <tr>
+                    <td>Dendrites<br>树突</td>
+                    <td>Branched projections that receive signals from other neurons.<br>从细胞体延伸出来的分支结构，接收其他神经元的信号。</td>
+                    <td>Extending outward from the cell body.<br>从细胞体向外延伸。</td>
+                    <td>Receive incoming neurotransmitters/signals from other neurons.<br>接收来自其他神经元的传入神经递质/信号。</td>
+                </tr>
+                <tr>
+                    <td>Axon<br>轴突</td>
+                    <td>A long, slender projection that transmits electrical impulses away from the cell body.<br>一根长而细的突起，将电脉冲从细胞体传导出去。</td>
+                    <td>Extending from the cell body to the synaptic knob.<br>从细胞体延伸到突触小结。</td>
+                    <td>Transmits the action potential (electrical impulse) to other cells.<br>将动作电位（电脉冲）传递给其他细胞。</td>
+                </tr>
+                <tr>
+                    <td>Myelin Sheath<br>髓鞘</td>
+                    <td>A fatty layer of insulation around the axon, formed by Schwann's cells.<br>包裹在轴突周围的脂肪绝缘层，由施万细胞形成。</td>
+                    <td>Wrapping around the axon segmentally.<br>分段地包裹在轴突周围。</td>
+                    <td>Increases the speed of electrical impulse conduction.<br>增加电脉冲传导的速度。</td>
+                </tr>
+                <tr>
+                    <td>Schwann's Cells<br>施万细胞</td>
+                    <td>A type of glial cell that forms the myelin sheath.<br>一种神经胶质细胞，形成髓鞘。</td>
+                    <td>Wrapped around the axon, forming the myelin sheath segments.<br>包裹在轴突周围，形成髓鞘的各个节段。</td>
+                    <td>Produces myelin, provides support, and aids in axon regeneration.<br>产生髓磷脂，提供支持，并有助于轴突再生。</td>
+                </tr>
+                <tr>
+                    <td>Synaptic Knob<br>突触小结</td>
+                    <td>The bulbous end of the axon where neurotransmitters are stored and released.<br>轴突的球状末端，用于储存和释放神经递质。</td>
+                    <td>At the very end of the axon, forming a synapse with the next cell.<br>位于轴突的最末端，与下一个细胞形成突触。</td>
+                    <td>Releases neurotransmitters into the synaptic cleft to signal the next cell.<br>将神经递质释放到突触间隙，以信号通知下一个细胞。</td>
+                </tr>
+                <tr>
+                    <td>Node of Ranvier<br>朗维尔结</td>
+                    <td>Gaps in the myelin sheath along the axon.<br>轴突上髓鞘之间的间隙。</td>
+                    <td>Intermittently located between segments of the myelin sheath.<br>间歇性地位于髓鞘节段之间。</td>
+                    <td>Where the action potential is regenerated/boosted (saltatory conduction).<br>动作电位在此处再生/增强（跳跃式传导）。</td>
+                </tr>
+                <tr>
+                    <td>Nucleus<br>细胞核</td>
+                    <td>The organelle containing the cell's genetic material (DNA).<br>含有细胞遗传物质（DNA）的细胞器。</td>
+                    <td>Within the cell body (soma).<br>位于细胞体内部。</td>
+                    <td>Controls the cell's activities and contains the genetic information.<br>控制细胞的活动，并包含遗传信息。</td>
+                </tr>
+                <tr>
+                    <td>Axon Hillock<br>轴丘</td>
+                    <td>The conical area connecting the axon to the cell body.<br>连接轴突和细胞体的锥形区域。</td>
+                    <td>Base of the cell body, where the axon originates.<br>细胞体的底部，是轴突的起点。</td>
+                    <td>Integrates excitatory and inhibitory signals; the site where the action potential is generated.<br>整合兴奋性和抑制性信号；是动作电位产生的部位。</td>
+                </tr>
+                <tr>
+                    <td>Neurotransmitter<br>神经递质</td>
+                    <td>Chemical messengers that transmit signals across a chemical synapse.<br>在化学突触中传递信号的化学信使。</td>
+                    <td>Stored in vesicles within the synaptic knob.<br>储存在突触小结内的囊泡中。</td>
+                    <td>Binds to receptors on the postsynaptic cell to excite or inhibit it.<br>与突触后细胞上的受体结合，以激发或抑制它。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2. 人体心脏解剖 (Human Heart Anatomy)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>部件 (Component)</th>
+                    <th>定义 (Definition)</th>
+                    <th>位置 (Location)</th>
+                    <th>功能 (Function)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Aorta<br>主动脉</td>
+                    <td>The largest artery in the body, carrying oxygenated blood.<br>人体内最大的动脉，输送含氧血。</td>
+                    <td>Exits the superior aspect of the left ventricle.<br>从左心室的上部引出。</td>
+                    <td>Distributes oxygenated blood to the systemic circulation (the rest of the body).<br>将含氧血分配到体循环（身体的其他部位）。</td>
+                </tr>
+                <tr>
+                    <td>Right Atrium<br>右心房</td>
+                    <td>The upper chamber on the right side of the heart.<br>心脏右侧的上部腔室。</td>
+                    <td>Upper right chamber of the heart.<br>心脏的右上腔。</td>
+                    <td>Receives deoxygenated blood from the Vena Cavae.<br>接收来自腔静脉的脱氧血。</td>
+                </tr>
+                <tr>
+                    <td>Left Ventricle<br>左心室</td>
+                    <td>The lower chamber on the left side of the heart; has the thickest wall.<br>心脏左侧的下部腔室；具有最厚的室壁。</td>
+                    <td>Lower left chamber of the heart.<br>心脏的左下腔。</td>
+                    <td>Pumps oxygenated blood into the aorta for systemic circulation.<br>将含氧血泵入主动脉进行体循环。</td>
+                </tr>
+                <tr>
+                    <td>Pulmonary Artery<br>肺动脉</td>
+                    <td>Arteries carrying deoxygenated blood from the right ventricle to the lungs.<br>将脱氧血从右心室输送到肺部的动脉。</td>
+                    <td>Exits the right ventricle and branches to both lungs.<br>从右心室引出并分支到双肺。</td>
+                    <td>Transports deoxygenated blood to the lungs for gas exchange.<br>将脱氧血输送到肺部进行气体交换。</td>
+                </tr>
+                <tr>
+                    <td>Left Atrioventricular Valve<br>左房室瓣 (Bicuspid/Mitral)</td>
+                    <td>Valve between the left atrium and left ventricle.<br>位于左心房和左心室之间的瓣膜。</td>
+                    <td>Between the left atrium and the left ventricle.<br>位于左心房和左心室之间。</td>
+                    <td>Prevents backflow of blood from the left ventricle into the left atrium during contraction.<br>在收缩期间，防止血液从左心室倒流回左心房。</td>
+                </tr>
+                <tr>
+                    <td>Superior Vena Cava<br>上腔静脉</td>
+                    <td>A large vein that collects deoxygenated blood from the upper body.<br>一条收集上半身脱氧血的大静脉。</td>
+                    <td>Enters the superior aspect of the right atrium.<br>进入右心房的上部。</td>
+                    <td>Drains deoxygenated blood from the upper body into the right atrium.<br>将来自上半身的脱氧血引流到右心房。</td>
+                </tr>
+                <tr>
+                    <td>Pulmonary Veins<br>肺静脉</td>
+                    <td>Veins carrying oxygenated blood from the lungs back to the left atrium.<br>将含氧血从肺部带回左心房的静脉。</td>
+                    <td>Enter the posterior wall of the left atrium.<br>进入左心房的后壁。</td>
+                    <td>Returns oxygenated blood from the lungs to the heart.<br>将含氧血从肺部送回心脏。</td>
+                </tr>
+                <tr>
+                    <td>Septum<br>室间隔</td>
+                    <td>The wall of tissue separating the right and left sides of the heart.<br>将心脏的左右两侧分隔开的组织壁。</td>
+                    <td>Runs vertically through the center of the heart.<br>垂直穿过心脏的中央。</td>
+                    <td>Prevents the mixing of oxygenated (left) and deoxygenated (right) blood.<br>阻止含氧血（左）和脱氧血（右）的混合。</td>
+                </tr>
+                <tr>
+                    <td>Aortic Semilunar Valve<br>主动脉半月瓣</td>
+                    <td>Valve between the left ventricle and the aorta.<br>位于左心室和主动脉之间的瓣膜。</td>
+                    <td>At the exit of the left ventricle into the aorta.<br>位于左心室进入主动脉的出口处。</td>
+                    <td>Prevents backflow of blood from the aorta into the left ventricle during ventricular relaxation.<br>在舒张期间，防止血液从主动脉倒流回左心室。</td>
+                </tr>
+                <tr>
+                    <td>Coronary Arteries<br>冠状动脉</td>
+                    <td>Arteries that supply oxygenated blood to the heart muscle (myocardium).<br>向心肌供应含氧血的动脉。</td>
+                    <td>Lie on the surface of the heart, originating from the base of the aorta.<br>位于心脏表面，起源于主动脉根部。</td>
+                    <td>Delivers oxygen and nutrients to the heart wall itself.<br>为心壁本身输送氧气和营养物质。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>3. 人体主要骨骼 (Major Bones of the Human Skeleton)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>部件 (Component)</th>
+                    <th>定义 (Definition)</th>
+                    <th>位置 (Location)</th>
+                    <th>功能 (Function)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Cranium/Skull<br>颅骨</td>
+                    <td>The bone structure of the head.<br>头部的骨骼结构。</td>
+                    <td>Encasing the brain at the superior end of the vertebral column.<br>包裹在脊柱上端的脑部。</td>
+                    <td>Protects the brain, eyes, and inner ear structures.<br>保护大脑、眼睛和内耳结构。</td>
+                </tr>
+                <tr>
+                    <td>Clavicle<br>锁骨</td>
+                    <td>The collarbone.<br>领骨/锁骨。</td>
+                    <td>Horizontal bone connecting the sternum to the shoulder blade (scapula).<br>连接胸骨和肩胛骨的水平骨。</td>
+                    <td>Connects the axial skeleton to the shoulder girdle; provides support for the arm.<br>将中轴骨骼连接到肩带；为手臂提供支撑。</td>
+                </tr>
+                <tr>
+                    <td>Humerus<br>肱骨</td>
+                    <td>The bone of the upper arm.<br>上臂的骨骼。</td>
+                    <td>Extends from the shoulder (scapula) to the elbow (radius/ulna).<br>从肩部延伸到肘部。</td>
+                    <td>Provides the structure for the upper limb and serves as attachment for muscles.<br>为上肢提供结构并作为肌肉的附着点。</td>
+                </tr>
+                <tr>
+                    <td>Ribs<br>肋骨</td>
+                    <td>The long, curved bones forming the rib cage.<br>构成胸廓的长而弯曲的骨骼。</td>
+                    <td>Encircle the chest, articulating with the vertebrae and sternum.<br>环绕胸部，与椎骨和胸骨连接。</td>
+                    <td>Protects the heart and lungs; assists in breathing mechanics.<br>保护心脏和肺部；协助呼吸机制。</td>
+                </tr>
+                <tr>
+                    <td>Vertebra/Vertebrae<br>脊椎/椎骨</td>
+                    <td>The individual bones making up the spinal column (backbone).<br>构成脊柱（背骨）的单个骨骼。</td>
+                    <td>Runs from the skull to the pelvis.<br>从头骨延伸到骨盆。</td>
+                    <td>Supports the body's weight, protects the spinal cord, and allows for flexibility.<br>支撑身体重量，保护脊髓，并实现柔韧性。</td>
+                </tr>
+                <tr>
+                    <td>Pelvis/Hip Bone<br>骨盆/髋骨</td>
+                    <td>The basin-shaped structure supporting the trunk and connecting the legs.<br>支撑躯干并连接腿部的盆状结构。</td>
+                    <td>Located at the base of the spine.<br>位于脊柱的底部。</td>
+                    <td>Supports the upper body, provides attachment for leg muscles, and protects pelvic organs.<br>支撑上半身，为腿部肌肉提供附着点，并保护盆腔器官。</td>
+                </tr>
+                <tr>
+                    <td>Femur<br>股骨</td>
+                    <td>The thigh bone, the longest and strongest bone in the body.<br>大腿骨，是人体最长和最坚固的骨骼。</td>
+                    <td>Extends from the hip (pelvis) to the knee.<br>从臀部（骨盆）延伸到膝盖。</td>
+                    <td>Bears the body's weight; provides structure for the upper leg.<br>承受身体的重量；为大腿提供结构。</td>
+                </tr>
+                <tr>
+                    <td>Radius<br>桡骨</td>
+                    <td>The lateral bone of the forearm (thumb side).<br>前臂的外侧骨骼（拇指侧）。</td>
+                    <td>Extends from the elbow to the wrist.<br>从肘部延伸到手腕。</td>
+                    <td>Allows for rotation of the forearm (pronation and supination).<br>实现前臂的旋转（旋前和旋后）。</td>
+                </tr>
+                <tr>
+                    <td>Tibia<br>胫骨</td>
+                    <td>The shin bone, the larger and stronger bone of the lower leg.<br>胫骨，小腿较大且较坚固的骨骼。</td>
+                    <td>Extends from the knee to the ankle.<br>从膝盖延伸到脚踝。</td>
+                    <td>Bears the majority of the body's weight from the knee to the ankle.<br>承受从膝盖到脚踝的大部分身体重量。</td>
+                </tr>
+                <tr>
+                    <td>Patella<br>髌骨</td>
+                    <td>The kneecap.<br>膝盖骨。</td>
+                    <td>Small, flat, triangular bone located at the front of the knee joint.<br>位于膝关节前部的小而扁平的三角形骨骼。</td>
+                    <td>Protects the knee joint and increases the leverage of the quadriceps muscle.<br>保护膝关节并增加股四头肌的杠杆作用。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. 长骨结构 (Long Bone Structure)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>部件 (Component)</th>
+                    <th>定义 (Definition)</th>
+                    <th>位置 (Location)</th>
+                    <th>功能 (Function)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Diaphysis<br>骨干</td>
+                    <td>The main, central shaft of a long bone.<br>长骨的主要中心轴。</td>
+                    <td>The middle, elongated section of the bone.<br>骨骼的中间、细长部分。</td>
+                    <td>Provides structural support and leverage.<br>提供结构支撑和杠杆作用。</td>
+                </tr>
+                <tr>
+                    <td>Epiphysis<br>骨骺</td>
+                    <td>The enlarged, rounded ends of a long bone.<br>长骨扩大、圆形的末端。</td>
+                    <td>The proximal and distal ends of the bone.<br>骨骼的近端和远端。</td>
+                    <td>Forms joints with other bones and provides a large surface area for muscle attachment.<br>与其他骨骼形成关节，并为肌肉附着提供大的表面积。</td>
+                </tr>
+                <tr>
+                    <td>Medullary Cavity<br>骨髓腔</td>
+                    <td>The central cavity of the bone shaft.<br>骨干的中央腔。</td>
+                    <td>Hollow center of the diaphysis.<br>骨干的空心中心。</td>
+                    <td>Contains bone marrow (yellow marrow in adults) for fat storage.<br>包含骨髓（成人为黄骨髓）用于脂肪储存。</td>
+                </tr>
+                <tr>
+                    <td>Compact Bone<br>密质骨</td>
+                    <td>Dense, hard bone tissue that forms the outer layer of bones.<br>形成骨骼外层的致密、坚硬的骨组织。</td>
+                    <td>Outer layer of the diaphysis and epiphyses.<br>骨干和骨骺的外层。</td>
+                    <td>Provides strength and rigidity to resist bending forces.<br>提供强度和刚性以抵抗弯曲力。</td>
+                </tr>
+                <tr>
+                    <td>Spongy Bone (Cancellous)<br>海绵骨</td>
+                    <td>Porous bone tissue found at the ends of long bones and inside others.<br>位于长骨末端和内部的多孔骨组织。</td>
+                    <td>Within the epiphyses and lining the medullary cavity walls.<br>位于骨骺内和骨髓腔壁内衬。</td>
+                    <td>Contains red bone marrow; provides strength without excessive weight.<br>包含红骨髓；在不增加过多重量的情况下提供强度。</td>
+                </tr>
+                <tr>
+                    <td>Periosteum<br>骨膜</td>
+                    <td>A dense layer of vascular connective tissue enveloping the bone (except at joints).<br>包裹骨骼（关节处除外）的一层致密的血管结缔组织。</td>
+                    <td>Outer surface of the bone (diaphysis and metaphysis).<br>骨骼的外表面（骨干和干骺端）。</td>
+                    <td>Supplies blood and nerves, and is involved in bone growth/repair and muscle attachment.<br>供应血液和神经，并参与骨骼生长/修复和肌肉附着。</td>
+                </tr>
+                <tr>
+                    <td>Articular Cartilage<br>关节软骨</td>
+                    <td>Smooth, white tissue covering the ends of bones where they form a joint.<br>覆盖骨骼末端形成关节的平滑白色组织。</td>
+                    <td>Covers the surface of the epiphysis.<br>覆盖骨骺的表面。</td>
+                    <td>Reduces friction and absorbs shock in joints.<br>减少关节中的摩擦并吸收冲击。</td>
+                </tr>
+                <tr>
+                    <td>Epiphyseal Plate (Growth Plate)<br>骺板</td>
+                    <td>A layer of hyaline cartilage in the metaphysis of a growing bone.<br>生长中的骨骼干骺端的一层透明软骨。</td>
+                    <td>Between the epiphysis and diaphysis in children/adolescents.<br>位于儿童/青少年时期的骨骺和骨干之间。</td>
+                    <td>Site of longitudinal bone growth.<br>骨骼纵向生长的部位。</td>
+                </tr>
+                <tr>
+                    <td>Epiphyseal Line<br>骺线</td>
+                    <td>A remnant of the epiphyseal plate after growth has stopped.<br>生长停止后，骺板的遗迹。</td>
+                    <td>A thin, distinct line between the epiphysis and diaphysis in adults.<br>成年人骨骺和骨干之间的一条薄而清晰的线。</td>
+                    <td>Marks where the growth plate used to be (fusion).<br>标志着生长板曾经的位置（融合）。</td>
+                </tr>
+                <tr>
+                    <td>Bone Marrow (Red/Yellow)<br>骨髓</td>
+                    <td>Soft, fatty tissue found inside bones.<br>骨骼内部发现的柔软、脂肪组织。</td>
+                    <td>Medullary cavity (yellow) and spongy bone (red).<br>骨髓腔（黄色）和海绵骨（红色）。</td>
+                    <td>Red marrow produces blood cells (hematopoiesis); Yellow marrow stores fat.<br>红骨髓产生血细胞（造血）；黄骨髓储存脂肪。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>5. 哈弗斯系统（骨单位）结构 (Structure of the Haversian System/Osteon)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>部件 (Component)</th>
+                    <th>定义 (Definition)</th>
+                    <th>位置 (Location)</th>
+                    <th>功能 (Function)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Osteon (Haversian System)<br>骨单位 (哈弗斯系统)</td>
+                    <td>The fundamental functional unit of compact bone.<br>密质骨的基本功能单位。</td>
+                    <td>Runs parallel to the long axis of the bone (diaphysis).<br>与骨骼的长轴（骨干）平行排列。</td>
+                    <td>Structural and vascular unit providing strength and delivery of nutrients to the bone matrix.<br>提供强度并向骨基质输送营养物质的结构和血管单位。</td>
+                </tr>
+                <tr>
+                    <td>Central (Haversian) Canal<br>中央管 (哈弗斯管)</td>
+                    <td>A channel in the center of the osteon.<br>骨单位中心的通道。</td>
+                    <td>Center of the osteon.<br>骨单位的中心。</td>
+                    <td>Houses blood vessels (artery and vein) and nerves, supplying the bone tissue.<br>容纳血管（动脉和静脉）和神经，为骨组织供血。</td>
+                </tr>
+                <tr>
+                    <td>Lamella/Lamellae<br>骨板</td>
+                    <td>Concentric rings of calcified matrix surrounding the central canal.<br>环绕中央管的钙化基质同心环。</td>
+                    <td>Forms the rings of the osteon.<br>构成骨单位的环。</td>
+                    <td>Provides the primary structure and strength of the compact bone.<br>提供密质骨的主要结构和强度。</td>
+                </tr>
+                <tr>
+                    <td>Lacuna/Lacunae<br>骨陷窝</td>
+                    <td>Small spaces/cavities between the lamellae.<br>骨板之间的小空间/腔。</td>
+                    <td>Embedded within the concentric lamellae.<br>嵌入在同心骨板内。</td>
+                    <td>Contain the mature bone cells (osteocytes).<br>容纳成熟的骨细胞（骨细胞）。</td>
+                </tr>
+                <tr>
+                    <td>Osteocyte<br>骨细胞</td>
+                    <td>Mature bone cell.<br>成熟骨细胞。</td>
+                    <td>Residing within the lacunae.<br>位于骨陷窝内。</td>
+                    <td>Maintains the surrounding bone matrix and senses mechanical stress.<br>维持周围的骨基质并感知机械应力。</td>
+                </tr>
+                <tr>
+                    <td>Canaliculus/Canaliculi<br>骨小管</td>
+                    <td>Minute canals radiating from the lacunae.<br>从骨陷窝辐射出来的微小管道。</td>
+                    <td>Extend outward from the lacunae, interconnecting osteocytes and connecting to the central canal.<br>从骨陷窝向外延伸，相互连接骨细胞并连接到中央管。</td>
+                    <td>Allows for the passage of nutrients, oxygen, and waste between osteocytes and the central blood vessels.<br>允许营养物质、氧气和废物在骨细胞和中央血管之间通过。</td>
+                </tr>
+                <tr>
+                    <td>Perforating (Volkmann's) Canal<br>穿通管 (福克曼管)</td>
+                    <td>Canals running perpendicular to the central canals.<br>垂直于中央管运行的管道。</td>
+                    <td>Connects adjacent central canals and the central canal to the periosteum.<br>连接相邻的中央管以及中央管与骨膜。</td>
+                    <td>Allows blood vessels and nerves to connect between osteons and to the surface of the bone.<br>允许血管和神经在骨单位之间以及骨骼表面连接。</td>
+                </tr>
+                <tr>
+                    <td>Artery<br>动脉</td>
+                    <td>Blood vessel carrying oxygenated blood.<br>携带含氧血的血管。</td>
+                    <td>Runs within the central and perforating canals.<br>在中央管和穿通管内运行。</td>
+                    <td>Supplies oxygen and nutrients to the living bone cells.<br>向活的骨细胞供应氧气和营养物质。</td>
+                </tr>
+                <tr>
+                    <td>Vein<br>静脉</td>
+                    <td>Blood vessel carrying deoxygenated blood.<br>携带脱氧血的血管。</td>
+                    <td>Runs within the central and perforating canals.<br>在中央管和穿通管内运行。</td>
+                    <td>Drains waste products and deoxygenated blood from the bone tissue.<br>从骨组织中排出废物和脱氧血。</td>
+                </tr>
+                <tr>
+                    <td>Periosteum<br>骨膜</td>
+                    <td>Dense connective tissue covering the outer surface of the bone.<br>覆盖骨骼外表面的致密结缔组织。</td>
+                    <td>Outer boundary of the compact bone.<br>密质骨的外边界。</td>
+                    <td>Provides protection, nourishment, and a site for muscle/ligament attachment.<br>提供保护、营养，并作为肌肉/韧带的附着点。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>6. 人体主要肌肉 (Major Muscles of the Human Body)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>部件 (Component)</th>
+                    <th>定义 (Definition)</th>
+                    <th>位置 (Location)</th>
+                    <th>功能 (Function)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pectoralis Major<br>胸大肌</td>
+                    <td>A large, fan-shaped muscle of the upper chest.<br>上胸部一块大的扇形肌肉。</td>
+                    <td>Anterior chest wall.<br>胸前壁。</td>
+                    <td>Adducts and medially rotates the humerus (arm); helps with breathing.<br>使肱骨内收和内旋（手臂）；协助呼吸。</td>
+                </tr>
+                <tr>
+                    <td>Deltoid<br>三角肌</td>
+                    <td>The muscle forming the rounded contour of the shoulder.<br>形成肩部圆形轮廓的肌肉。</td>
+                    <td>Covers the shoulder joint.<br>覆盖肩关节。</td>
+                    <td>Abducts, flexes, and extends the arm (humerus).<br>使手臂（肱骨）外展、屈曲和伸展。</td>
+                </tr>
+                <tr>
+                    <td>Quadriceps Femoris<br>股四头肌</td>
+                    <td>A large muscle group in the front of the thigh, consisting of four muscles.<br>位于大腿前部的一大组肌肉。</td>
+                    <td>Anterior compartment of the thigh.<br>大腿的前隔室。</td>
+                    <td>Extends the knee joint (straightens the leg) and flexes the hip.<br>伸展膝关节（伸直腿）并屈曲髋部。</td>
+                </tr>
+                <tr>
+                    <td>Biceps Brachii<br>肱二头肌</td>
+                    <td>A large muscle on the front of the upper arm, with two heads.<br>位于上臂前部，有两个头的大肌肉。</td>
+                    <td>Anterior compartment of the upper arm.<br>上臂的前隔室。</td>
+                    <td>Flexes the elbow and supinates the forearm (turns the palm up).<br>屈曲肘部并使前臂旋后（手心向上）。</td>
+                </tr>
+                <tr>
+                    <td>Rectus Abdominis<br>腹直肌</td>
+                    <td>A pair of long, flat muscles running vertically along the front of the abdomen.<br>沿着腹部前方垂直排列的一对长而扁平的肌肉。</td>
+                    <td>Anterior abdominal wall.<br>腹前壁。</td>
+                    <td>Flexes the vertebral column (bending forward); aids in posture and forced exhalation.<br>屈曲脊柱（向前弯曲）；有助于姿势和用力呼气。</td>
+                </tr>
+                <tr>
+                    <td>Trapezius<br>斜方肌</td>
+                    <td>A large, triangular muscle on the upper back and neck.<br>位于上背部和颈部的一块大的三角形肌肉。</td>
+                    <td>Posterior neck and upper back.<br>颈部后部和上背部。</td>
+                    <td>Elevates, depresses, and retracts the scapula; extends the neck.<br>提拉、压低和收缩肩胛骨；伸展颈部。</td>
+                </tr>
+                <tr>
+                    <td>Latissimus Dorsi<br>背阔肌</td>
+                    <td>A large, flat muscle on the mid and lower back.<br>位于中背部和下背部的一块大而扁平的肌肉。</td>
+                    <td>Lateral and posterior lower back.<br>侧面和后下背部。</td>
+                    <td>Extends, adducts, and medially rotates the humerus (arm).<br>伸展、内收和内旋肱骨（手臂）。</td>
+                </tr>
+                <tr>
+                    <td>Gluteus Maximus<br>臀大肌</td>
+                    <td>The largest and most superficial of the three gluteal muscles.<br>三块臀肌中最大和最表层的一块。</td>
+                    <td>Forms the bulk of the buttock.<br>构成臀部的主体。</td>
+                    <td>Extends and externally rotates the hip/thigh (e.g., rising from a chair).<br>伸展和外旋髋部/大腿（例如，从椅子上站起来）。</td>
+                </tr>
+                <tr>
+                    <td>Hamstrings (e.g., Biceps Femoris)<br>腘绳肌 (例如：股二头肌)</td>
+                    <td>A group of three muscles in the posterior thigh.<br>位于大腿后部的三块肌肉群。</td>
+                    <td>Posterior compartment of the thigh.<br>大腿的后隔室。</td>
+                    <td>Flexes the knee (bends the leg) and extends the hip.<br>屈曲膝部（弯曲腿）并伸展髋部。</td>
+                </tr>
+                <tr>
+                    <td>Gastrocnemius<br>腓肠肌</td>
+                    <td>The prominent bulge muscle in the calf (part of the triceps surae).<br>小腿肚上突出的肌肉。</td>
+                    <td>Posterior aspect of the lower leg (calf).<br>小腿后部。</td>
+                    <td>Plantar flexes the foot (pointing the toes down) and flexes the knee.<br>跖屈足部（脚趾向下指）和屈曲膝部。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>7. 呼吸系统 (The Respiratory System)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>部件 (Component)</th>
+                    <th>定义 (Definition)</th>
+                    <th>位置 (Location)</th>
+                    <th>功能 (Function)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nasal Cavity<br>鼻腔</td>
+                    <td>The large air-filled space above and behind the nose.<br>位于鼻子上方和后方的大型充满空气的空间。</td>
+                    <td>Superior to the hard palate, extending from the nostrils to the pharynx.<br>位于硬腭上方，从鼻孔延伸到咽部。</td>
+                    <td>Warms, moistens, and filters inhaled air; contains olfactory receptors.<br>加热、湿润和过滤吸入的空气；包含嗅觉受体。</td>
+                </tr>
+                <tr>
+                    <td>Pharynx<br>咽</td>
+                    <td>The throat; a tube shared by the digestive and respiratory systems.<br>喉咙；消化系统和呼吸系统共用的管道。</td>
+                    <td>Extends from the base of the skull to the esophagus (for food) and larynx (for air).<br>从颅底延伸到食道（食物）和喉部（空气）。</td>
+                    <td>Passageway for air and food.<br>空气和食物的通道。</td>
+                </tr>
+                <tr>
+                    <td>Larynx<br>喉</td>
+                    <td>The voice box; a cartilaginous structure.<br>声匣；一个软骨结构。</td>
+                    <td>Located superior to the trachea, in the neck.<br>位于气管上方，在颈部。</td>
+                    <td>Protects the trachea from food; houses the vocal cords for sound production.<br>保护气管免受食物进入；容纳声带以产生声音。</td>
+                </tr>
+                <tr>
+                    <td>Trachea<br>气管</td>
+                    <td>The windpipe; a tube supported by C-shaped cartilage rings.<br>风管；由C形软骨环支撑的管道。</td>
+                    <td>Extends from the larynx down into the chest, where it divides into bronchi.<br>从喉部向下延伸到胸部，在那里它分成支气管。</td>
+                    <td>Transports air from the larynx to the bronchi.<br>将空气从喉部输送到支气管。</td>
+                </tr>
+                <tr>
+                    <td>Bronchi/Bronchus<br>支气管</td>
+                    <td>The main passageways for air to enter the lungs.<br>空气进入肺部的主要通道。</td>
+                    <td>Branching off the trachea, leading into the right and left lungs.<br>从气管分支出来，通往左右肺。</td>
+                    <td>Conduct air to the smaller airways (bronchioles) within the lungs.<br>将空气导向肺部内较小的气道（细支气管）。</td>
+                </tr>
+                <tr>
+                    <td>Bronchioles<br>细支气管</td>
+                    <td>Smallest air passages that extend from the bronchi.<br>从支气管延伸出来的最小气道。</td>
+                    <td>Deep within the lungs, leading to the alveolar ducts.<br>位于肺部深处，通向肺泡管。</td>
+                    <td>Regulate airflow into the alveoli through smooth muscle contraction/relaxation.<br>通过平滑肌的收缩/松弛调节进入肺泡的气流。</td>
+                </tr>
+                <tr>
+                    <td>Lungs<br>肺</td>
+                    <td>The primary organs of the respiratory system.<br>呼吸系统的主要器官。</td>
+                    <td>Occupy the thoracic cavity, protected by the rib cage.<br>占据胸腔，受到胸廓的保护。</td>
+                    <td>Site of external respiration (gas exchange between air and blood).<br>外部呼吸（空气与血液之间的气体交换）的场所。</td>
+                </tr>
+                <tr>
+                    <td>Alveoli/Alveolus<br>肺泡</td>
+                    <td>Microscopic air sacs at the end of the bronchioles.<br>位于细支气管末端的微小气囊。</td>
+                    <td>Clustered at the ends of the respiratory tree within the lungs.<br>聚集在肺部呼吸树的末端。</td>
+                    <td>The site of actual gas exchange (oxygen into blood, carbon dioxide out).<br>实际气体交换（氧气进入血液，二氧化碳排出）的场所。</td>
+                </tr>
+                <tr>
+                    <td>Diaphragm<br>膈</td>
+                    <td>A large, dome-shaped sheet of muscle.<br>一块大而圆顶形的肌肉薄片。</td>
+                    <td>Separates the thoracic cavity from the abdominal cavity.<br>将胸腔与腹腔分开。</td>
+                    <td>The primary muscle of inspiration (inhalation); contracts to increase thoracic volume.<br>吸气的主要肌肉；收缩以增加胸腔容积。</td>
+                </tr>
+                <tr>
+                    <td>Epiglottis<br>会厌</td>
+                    <td>A flap of elastic cartilage.<br>一块弹性软骨瓣。</td>
+                    <td>Located at the root of the tongue, superior to the larynx.<br>位于舌根，在喉部上方。</td>
+                    <td>Closes over the glottis (larynx opening) during swallowing to prevent food from entering the trachea.<br>在吞咽时盖住声门（喉部开口），防止食物进入气管。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>8. 消化系统 (The Digestive System)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>部件 (Component)</th>
+                    <th>定义 (Definition)</th>
+                    <th>位置 (Location)</th>
+                    <th>功能 (Function)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mouth/Oral Cavity<br>口腔</td>
+                    <td>The entrance to the digestive tract.<br>消化道的入口。</td>
+                    <td>At the anterior end of the alimentary canal.<br>位于消化管的前端。</td>
+                    <td>Ingestion, mechanical digestion (chewing), and chemical digestion (salivary amylase).<br>摄取、机械消化（咀嚼）和化学消化（唾液淀粉酶）。</td>
+                </tr>
+                <tr>
+                    <td>Esophagus<br>食道</td>
+                    <td>A muscular tube connecting the pharynx to the stomach.<br>连接咽部和胃部的肌肉管道。</td>
+                    <td>Runs posterior to the trachea, through the diaphragm to the stomach.<br>位于气管后方，穿过膈肌到达胃部。</td>
+                    <td>Transports food from the pharynx to the stomach via peristalsis.<br>通过蠕动将食物从咽部输送到胃部。</td>
+                </tr>
+                <tr>
+                    <td>Stomach<br>胃</td>
+                    <td>A muscular, J-shaped organ.<br>一个肌肉发达的J形器官。</td>
+                    <td>Located in the upper-left quadrant of the abdomen, inferior to the diaphragm.<br>位于腹部左上象限，在膈肌下方。</td>
+                    <td>Stores food, churns and mixes food with gastric juices (chemical and mechanical breakdown).<br>储存食物，搅拌并与胃液混合（化学和机械分解）。</td>
+                </tr>
+                <tr>
+                    <td>Small Intestine<br>小肠</td>
+                    <td>The primary site of chemical digestion and nutrient absorption; composed of duodenum, jejunum, and ileum.<br>化学消化和营养吸收的主要场所；由十二指肠、空肠和回肠组成。</td>
+                    <td>Extends from the stomach (pyloric sphincter) to the large intestine.<br>从胃（幽门括约肌）延伸到大肠。</td>
+                    <td>Completes digestion and absorbs over 90% of nutrients and water.<br>完成消化并吸收超过90%的营养物质和水。</td>
+                </tr>
+                <tr>
+                    <td>Large Intestine<br>大肠</td>
+                    <td>The final section of the gastrointestinal tract.<br>胃肠道的最后一段。</td>
+                    <td>Surrounds the small intestine in the abdominal cavity.<br>在腹腔中环绕小肠。</td>
+                    <td>Absorbs remaining water and electrolytes; forms and stores feces.<br>吸收剩余的水分和电解质；形成和储存粪便。</td>
+                </tr>
+                <tr>
+                    <td>Liver<br>肝脏</td>
+                    <td>The largest gland in the body.<br>人体最大的腺体。</td>
+                    <td>Located primarily in the upper-right quadrant of the abdomen, inferior to the diaphragm.<br>主要位于腹部右上象限，在膈肌下方。</td>
+                    <td>Produces bile, detoxifies blood, and metabolizes nutrients (carbohydrates, fats, proteins).<br>产生胆汁，解毒血液，并代谢营养物质（碳水化合物、脂肪、蛋白质）。</td>
+                </tr>
+                <tr>
+                    <td>Gallbladder<br>胆囊</td>
+                    <td>A small, hollow organ.<br>一个小的空心器官。</td>
+                    <td>Located beneath the liver.<br>位于肝脏下方。</td>
+                    <td>Stores and concentrates bile produced by the liver.<br>储存和浓缩肝脏产生的胆汁。</td>
+                </tr>
+                <tr>
+                    <td>Pancreas<br>胰腺</td>
+                    <td>A gland with both endocrine and exocrine functions.<br>具有内分泌和外分泌功能的腺体。</td>
+                    <td>Located posterior to the stomach, extending from the duodenum to the spleen.<br>位于胃后方，从十二指肠延伸到脾脏。</td>
+                    <td>Secretes digestive enzymes (exocrine) and hormones like insulin and glucagon (endocrine).<br>分泌消化酶（外分泌）和胰岛素、胰高血糖素等激素（内分泌）。</td>
+                </tr>
+                <tr>
+                    <td>Rectum<br>直肠</td>
+                    <td>The final straight section of the large intestine.<br>大肠的最后一段直管。</td>
+                    <td>Located at the terminal end of the large intestine, superior to the anal canal.<br>位于大肠的末端，在肛管上方。</td>
+                    <td>Temporarily stores feces before elimination.<br>在排泄前暂时储存粪便。</td>
+                </tr>
+                <tr>
+                    <td>Anus<br>肛门</td>
+                    <td>The external opening at the end of the digestive tract.<br>消化道末端的外部开口。</td>
+                    <td>Terminal end of the alimentary canal.<br>消化管的末端。</td>
+                    <td>Controls the expulsion of feces.<br>控制粪便的排出。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        </div>
+
+    <script>
+        const synth = window.speechSynthesis;
+        const voiceSelect = document.getElementById('voice-select');
+        const readButton = document.getElementById('read-button');
+        const contentDiv = document.getElementById('content-to-read');
+        let voices = [];
+
+        // 1. Populate the voice selection dropdown
+        function populateVoiceList() {
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en')); // Filter for English voices
+            
+            // Clear existing options
+            voiceSelect.innerHTML = '';
+            
+            // Add 'Auto' option first
+            const autoOption = document.createElement('option');
+            autoOption.textContent = 'Auto (Browser Default)';
+            autoOption.value = '';
+            voiceSelect.appendChild(autoOption);
+
+            // Add English voices to the dropdown
+            voices.forEach(voice => {
+                const option = document.createElement('option');
+                option.textContent = `${voice.name} (${voice.lang})`;
+                option.value = voice.name;
+                voiceSelect.appendChild(option);
+                
+                // Try to select a preferred voice (e.g., a known standard English one)
+                if (voice.default || voice.name.includes('Google US English') || voice.name.includes('Microsoft David')) {
+                    option.selected = true;
+                }
+            });
+        }
+
+        // Check if voices are loaded immediately, or wait for the event
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        }
+        populateVoiceList(); // Call initially in case voices are already loaded
+
+        // 2. TTS Reading Function
+        function speakEnglishContent() {
+            if (synth.speaking) {
+                synth.cancel();
+                readButton.textContent = '朗读全部英文 (Read All English)';
+                return;
+            }
+
+            // Extract ONLY the English text, excluding the Chinese translations and titles.
+            // This is done by splitting the content in each cell by the line break.
+            const allCells = contentDiv.querySelectorAll('td');
+            let englishText = [];
+            
+            // Extract the main English titles/headers
+            const titles = contentDiv.querySelectorAll('h2');
+            titles.forEach(h => {
+                const englishTitle = h.textContent.split('(')[0].trim();
+                if (englishTitle) {
+                    englishText.push(englishTitle);
+                }
+            });
+            
+            // Process table cells
+            allCells.forEach(cell => {
+                // Split content by the <br> or newline to separate English from Chinese
+                const lines = cell.innerHTML.trim().split(/<br\s*\/?>/i);
+                
+                // The English part is the first line
+                const englishLine = lines[0] ? lines[0].trim().replace(/\s*\(.*\)\s*/g, '').replace(/\s*\/.*?\s*/g, '') : '';
+                
+                // Add to the reading list, ensuring it's not empty and only adding the first part of the dual-language entry
+                if (englishLine) {
+                    englishText.push(englishLine);
+                }
+            });
+
+            // Join the English parts into one string for continuous reading
+            const finalEnglishText = englishText.filter(Boolean).join('. ');
+
+            if (finalEnglishText) {
+                const utterance = new SpeechSynthesisUtterance(finalEnglishText);
+                
+                // Set the selected voice
+                const selectedVoiceName = voiceSelect.value;
+                if (selectedVoiceName) {
+                    utterance.voice = voices.find(voice => voice.name === selectedVoiceName);
+                } else {
+                    // Default behavior: browser automatically selects the best English voice
+                    utterance.lang = 'en-US'; 
+                }
+                
+                utterance.pitch = 1;
+                utterance.rate = 1; // Default rate
+                
+                readButton.textContent = '停止朗读 (Stop Reading)';
+                
+                utterance.onend = () => {
+                    readButton.textContent = '朗读全部英文 (Read All English)';
+                };
+
+                synth.speak(utterance);
+            } else {
+                alert('No English text found to read.');
+            }
+        }
+
+        readButton.addEventListener('click', speakEnglishContent);
+        
+        // --- PWA Basic Setup ---
+        // Note: For a true PWA, you would need manifest.json and a service worker.
+        // The following code ensures the page is a single, self-contained HTML file.
+
+    </script>
+
+</body>
+</html>
